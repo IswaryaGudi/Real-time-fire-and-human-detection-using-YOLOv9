@@ -29,7 +29,6 @@ An AI-powered computer vision application that detects fire and people in real t
 - ✨ Key Features
 - 🏗️ System Architecture
 - 🛠️ Technology Stack
-- 📸 Project Screenshots
 - ⚙️ How It Works
 - 🚦 Risk Assessment
 - 🧠 Model Training
@@ -164,29 +163,6 @@ flowchart TD
 
 ---
 
-## 📸 Project Screenshots
-
-### 📊 Monitoring Dashboard
-
-<img src="screenshots/dashboard.webp" width="500" alt="Monitoring Dashboard">
-
-### 📋 Incident Logs
-
-<img src="screenshots/logs.webp" width="500" alt="Incident Logs">
-
-### ⚙️ System Settings
-
-<img src="screenshots/settings.webp" width="500" alt="System Settings">
-
-### 👤 Human Detection
-
-<img src="screenshots/human-detection.webp" width="500" alt="Human Detection">
-
-### 🔥 Fire and Human Detection
-
-<img src="screenshots/fire-human-detection.webp" width="500" alt="Fire and Human Detection">
-
----
 
 ## ⚙️ How It Works
 
