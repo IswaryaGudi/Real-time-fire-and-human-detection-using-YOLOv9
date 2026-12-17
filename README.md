@@ -159,22 +159,10 @@ flowchart TD
 
 ---
 
-## 📸 Project Screenshots
-
-### Dashboard
-
-![Dashboard](screenshots/dashboard.png)
-
-### Fire and Human Detection Results
-
-<p align="center">
-  <img src="screenshots/detection_1.jpg" width="48%" alt="Fire detection result">
-  <img src="screenshots/detection_2.jpg" width="48%" alt="Detection result">
-</p>
-
-*The screenshots demonstrate the application's detection output and visual monitoring interface.*
-
----
+screenshots/
+    dashboard.png
+    fire-human-detection.webp
+    human-detection.webp
 
 ## ⚙️ How It Works
 
