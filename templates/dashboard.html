@@ -1,0 +1,64 @@
+{% extends "base.html" %}{% block body %}
+<h1 id="banner" role="status">Loading</h1>
+<p id="warn" class="note" hidden>Fire model not loaded. Add models/fire.pt and restart.</p>
+<div class="stats">
+<div>Fires now<b id="fires">0</b></div><div>People now<b id="humans">0</b></div>
+<div>Alerts today<b id="today">0</b></div><div>Not acknowledged<b id="open">0</b></div><div>All alerts<b id="total">0</b></div></div>
+<div class="grid">
+<section class="card"><h2>Live camera</h2>
+<img class="feed" id="feed" src="/video" alt="Live camera feed">
+<div class="row"><button id="sound" type="button" aria-pressed="false">Turn alarm sound on</button>
+<button type="button" class="plain" onclick="feed.requestFullscreen()">Full screen</button>
+<form method="post" action="/snapshot"><input type="hidden" name="csrf" value="{{ session.csrf }}"><button class="plain">Save snapshot</button></form></div></section>
+<div><section class="card"><h2>Recent alerts</h2><div id="recent"></div></section>
+<section class="card"><h2>Last 7 days</h2><div id="chart" class="chart"></div></section></div>
+</div>
+<script>
+let audio = null;
+sound.onclick = () => {
+  if (audio) { audio.close(); audio = null; } else { audio = new AudioContext(); }
+  sound.textContent = audio ? 'Turn alarm sound off' : 'Turn alarm sound on';
+  sound.setAttribute('aria-pressed', !!audio);
+};
+function beep() {
+  const o = audio.createOscillator(); o.frequency.value = 880;
+  o.connect(audio.destination); o.start(); o.stop(audio.currentTime + 0.4);
+}
+function el(tag, text, parent) {
+  const e = document.createElement(tag); e.textContent = text; parent.append(e); return e;
+}
+async function live() {
+  try {
+    const s = await (await fetch('/status')).json();
+    banner.textContent = s.text; fires.textContent = s.fires; humans.textContent = s.humans;
+    banner.className = s.fires ? 'danger' : '';
+    warn.hidden = s.fire_ready || s.text.startsWith('Camera');
+    if (s.fires && audio) beep();
+  } catch { banner.textContent = 'Connection lost'; }
+}
+async function history() {
+  const d = await (await fetch('/stats')).json();
+  today.textContent = d.today; total.textContent = d.total;
+  document.getElementById('open').textContent = d.open;
+  const max = Math.max(1, ...d.week.map(x => x.count));
+  chart.replaceChildren();
+  for (const x of d.week) {
+    const col = el('div', '', chart); el('span', x.count, col);
+    el('i', '', col).style.height = (x.count / max * 90) + 'px';
+    el('small', x.day.slice(5), col);
+  }
+  recent.replaceChildren();
+  if (!d.recent.length) el('p', 'No fire alerts yet.', recent);
+  for (const a of d.recent) {
+    const row = el('div', '', recent); row.className = 'row';
+    el('span', a.ts + ' | ' + a.event, row);
+    if (a.ack) { el('small', 'Acknowledged by ' + a.ack, row); continue; }
+    el('button', 'Acknowledge', row).onclick = async () => {
+      await fetch('/ack/' + a.id, {method: 'POST', body: new URLSearchParams({csrf: '{{ session.csrf }}'})});
+      history();
+    };
+  }
+}
+live(); history(); setInterval(live, 1000); setInterval(history, 5000);
+</script>
+{% endblock %}

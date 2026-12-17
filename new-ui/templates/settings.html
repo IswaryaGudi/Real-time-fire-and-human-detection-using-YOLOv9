@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block body %}
+<h1>Settings</h1>
+<form method="post" class="narrow"><input type="hidden" name="csrf" value="{{ session.csrf }}">
+{% for k, label in [('fire_conf','Fire confidence'),('person_conf','Person confidence'),('alert_email','Alert email'),('alert_phone','Alert phone (+91...)')] %}
+<label>{{ label }} <input name="{{ k }}" value="{{ s[k] }}"></label>{% endfor %}
+<label><span><input type="checkbox" name="email_on" {{ 'checked' if s.email_on == '1' }}> Send email alerts</span></label>
+<label><span><input type="checkbox" name="sms_on" {{ 'checked' if s.sms_on == '1' }}> Send SMS alerts</span></label>
+<button>Save settings</button></form>
+<form method="post" action="/test-alert"><input type="hidden" name="csrf" value="{{ session.csrf }}"><button class="plain">Send test alert</button></form>
+<h2>Users</h2>
+{% for u in users %}<div class="row"><span>{{ u.username }} ({{ 'approved' if u.approved else 'waiting' }})</span>
+{% for a in ['revoke' if u.approved else 'approve', 'delete'] %}<form method="post" action="/users/{{ u.id }}/{{ a }}"><input type="hidden" name="csrf" value="{{ session.csrf }}"><button class="plain">{{ a|capitalize }}</button></form>{% endfor %}</div>
+{% else %}<p>No users yet. New people use "Request access" on the sign-in page.</p>{% endfor %}
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block body %}
+<h1>{{ 'Alerts' if request.args.alerts else 'Logs' }}</h1>
+<div class="row"><input type="search" aria-label="Search logs" placeholder="Search logs"
+ oninput="for (const r of document.querySelectorAll('tbody tr')) r.hidden = !r.textContent.toLowerCase().includes(this.value.toLowerCase())">
+<a href="/logs.csv">Download CSV</a></div>
+<div class="scroll"><table><tr><th>Time</th><th>Event</th><th>Status</th><th>Image</th><th>Acknowledged</th></tr>
+{% for l in logs %}<tr><td>{{ l.ts }}</td><td>{{ l.event }}</td><td>{{ l.status }}</td>
+<td>{% if l.snapshot %}<a href="/snapshots/{{ l.snapshot }}">View</a>{% endif %}</td><td>{{ l.ack or '' }}</td></tr>
+{% else %}<tr><td colspan="5">Nothing recorded yet.</td></tr>{% endfor %}</table></div>
+{% endblock %}

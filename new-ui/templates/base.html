@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fire and human detection</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head><body class="{{ 'app' if g.user else 'auth' }}">
+<header><strong>🔥 Fire Watch</strong>
+{% if g.user %}<nav><a href="/" {% if request.path == '/' %}aria-current="page"{% endif %}>Live</a><a href="/logs" {% if request.path == '/logs' and not request.args.alerts %}aria-current="page"{% endif %}>Logs</a><a href="/logs?alerts=1" {% if request.args.alerts %}aria-current="page"{% endif %}>Alerts</a>
+{% if g.user.role == 'admin' %}<a href="/settings" {% if request.path == '/settings' %}aria-current="page"{% endif %}>Settings</a>{% endif %}</nav>
+<form method="post" action="/logout"><input type="hidden" name="csrf" value="{{ session.csrf }}"><button>Log out</button></form>{% endif %}
+</header>
+<main>{% for m in get_flashed_messages() %}<p class="note">{{ m }}</p>{% endfor %}{% block body %}{% endblock %}</main>
+</body></html>
