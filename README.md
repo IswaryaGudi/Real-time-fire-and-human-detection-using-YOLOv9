@@ -1,24 +1,20 @@
-
 <div align="center">
 
 # 🔥 AI-Driven Fire and Human Detection using YOLOv9
 
-### Real-Time Fire Detection, Human Monitoring and Automated Alert System
+### Real-Time Fire Detection | Human Monitoring | Automated Alert System
 
-An AI-powered computer vision application that detects fire and people in real time using YOLOv9, with a Flask web dashboard, incident monitoring and automated email/SMS alerts.
-
-<br>
+An AI-powered computer vision application that detects fire and people in real time using YOLOv9, with a Flask dashboard and automated email/SMS alerts.
 
 ![Python](https://img.shields.io/badge/Python-3.11-blue?logo=python)
+![YOLOv9](https://img.shields.io/badge/YOLOv9-Object%20Detection-green)
 ![Flask](https://img.shields.io/badge/Flask-Web%20Framework-black?logo=flask)
-![YOLOv9](https://img.shields.io/badge/YOLOv9-Object%20Detection-blue)
-![OpenCV](https://img.shields.io/badge/OpenCV-Computer%20Vision-green?logo=opencv)
-![SQLite](https://img.shields.io/badge/Database-SQLite-blue?logo=sqlite)
-![mAP50](https://img.shields.io/badge/mAP50-75.7%25-brightgreen)
+![OpenCV](https://img.shields.io/badge/OpenCV-Computer%20Vision-blue?logo=opencv)
+![SQLite](https://img.shields.io/badge/Database-SQLite-lightgrey?logo=sqlite)
 
-**Developed by [Iswarya Gudi](https://github.com/IswaryaGudi)**
+**Developed by Iswarya Gudi**
 
-[GitHub](https://github.com/IswaryaGudi) • [LinkedIn](https://www.linkedin.com/in/gudi-iswarya-376b9a280)
+[GitHub](https://github.com/IswaryaGudi) | [LinkedIn](https://www.linkedin.com/in/gudi-iswarya-376b9a280)
 
 </div>
 
@@ -26,33 +22,33 @@ An AI-powered computer vision application that detects fire and people in real t
 
 ## 📌 Table of Contents
 
-- [Overview](#-overview)
-- [Problem Statement](#-problem-statement)
-- [Objectives](#-objectives)
-- [Key Features](#-key-features)
-- [System Architecture](#-system-architecture)
-- [Technology Stack](#-technology-stack)
-- [Project Screenshots](#-project-screenshots)
-- [How It Works](#-how-it-works)
-- [Risk Assessment](#-risk-assessment)
-- [Model Training](#-model-training)
-- [Evaluation Results](#-evaluation-results)
-- [Installation and Setup](#-installation-and-setup)
-- [Email and SMS Configuration](#-email-and-sms-configuration)
-- [Project Structure](#-project-structure)
-- [Limitations](#-limitations)
-- [Future Enhancements](#-future-enhancements)
-- [Author](#-author)
+- 🚀 Overview
+- 🎯 Problem Statement
+- 🎯 Objectives
+- ✨ Key Features
+- 🏗️ System Architecture
+- 🛠️ Technology Stack
+- 📸 Project Screenshots
+- ⚙️ How It Works
+- 🚦 Risk Assessment
+- 🧠 Model Training
+- 📊 Evaluation Results
+- 💻 Installation and Setup
+- 📩 Email and SMS Configuration
+- 📁 Project Structure
+- ⚠️ Limitations
+- 🔮 Future Enhancements
+- 👩‍💻 Author
 
 ---
 
 ## 🚀 Overview
 
-Fire accidents can cause significant damage to human life and property. Traditional fire detection systems may not provide sufficient visual monitoring or information about people present near a fire.
+Fire accidents can cause serious damage to human life and property. Early detection and timely alerts are important for improving safety.
 
-To address this problem, this project introduces an **AI-Driven Fire and Human Detection System using YOLOv9**.
+This project introduces an **AI-Driven Fire and Human Detection System using YOLOv9**.
 
-The application uses computer vision and deep learning to identify fire and people from a live camera feed. It provides real-time monitoring through a Flask web dashboard and generates alerts when potential fire incidents are detected.
+The application uses computer vision and deep learning to detect fire and people from a live camera feed. It provides real-time monitoring through a Flask web dashboard and generates automated alerts when potential fire incidents are detected.
 
 The system also maintains incident logs, captures detection snapshots and assigns risk levels based on fire and human detection conditions.
 
@@ -62,16 +58,16 @@ Traditional fire monitoring systems have limitations in:
 
 - Identifying fire through visual monitoring.
 - Detecting people in areas affected by fire.
-- Providing immediate notifications to responsible users.
-- Maintaining digital records of detected incidents.
-- Assessing potential risk based on fire and human presence.
+- Providing immediate notifications.
+- Maintaining digital records of incidents.
+- Assessing risk based on fire and human presence.
 
-This project aims to develop an intelligent monitoring solution that combines fire detection, human detection and automated notifications.
+This project aims to develop an intelligent monitoring solution combining fire detection, human detection and automated notifications.
 
 ## 🎯 Objectives
 
 - Develop a real-time fire and human detection system.
-- Apply YOLOv9 object detection for visual monitoring.
+- Apply YOLOv9 for object detection.
 - Integrate OpenCV for camera access and image processing.
 - Build a web-based monitoring dashboard using Flask.
 - Generate automated email and SMS notifications.
@@ -83,7 +79,7 @@ This project aims to develop an intelligent monitoring solution that combines fi
 ### 🔥 AI-Based Fire Detection
 - Detects fire using a trained YOLOv9 model.
 - Processes camera frames continuously.
-- Displays bounding boxes around detected fire regions.
+- Displays bounding boxes around detected fire.
 - Uses confidence thresholds to filter detections.
 
 ### 👤 Human Detection
@@ -94,37 +90,35 @@ This project aims to develop an intelligent monitoring solution that combines fi
 ### 📊 Real-Time Dashboard
 - Displays live camera feed.
 - Shows fire and human detection status.
-- Displays incident counts and alert information.
+- Displays incident counts and recent alerts.
 - Provides a centralized monitoring interface.
 
 ### 🚨 Intelligent Risk Assessment
 - Assigns WARNING, HIGH and CRITICAL risk levels.
 - Considers human presence and fire growth.
-- Generates alerts based on consecutive fire detections.
+- Uses consecutive fire detections to reduce false alerts.
 
 ### 📧 Automated Notifications
 - Sends email notifications when fire is detected.
-- Includes camera snapshots in email alerts.
+- Supports camera snapshots in email alerts.
 - Supports optional SMS notifications through Twilio.
-- Includes alert cooldown to avoid repeated notifications.
+- Uses an alert cooldown to avoid repeated notifications.
 
 ### 📋 Incident Management
 - Maintains incident logs.
 - Stores detection information.
 - Supports CSV export.
-- Captures and stores detection snapshots.
+- Captures detection snapshots.
 
 ### 🔐 Authentication and Security
 - Admin login functionality.
-- Admin approval for new user registrations.
+- Admin approval for new users.
 - Password hashing.
 - Session-based authentication.
 
 ---
 
 ## 🏗️ System Architecture
-
-The system follows a modular architecture consisting of camera input, AI detection, risk assessment, database management and notification services.
 
 ```mermaid
 flowchart TD
@@ -135,7 +129,7 @@ flowchart TD
     D --> E
     E --> F[Risk Assessment]
     F --> G[Flask Web Dashboard]
-    F --> H[Incident Database]
+    F --> H[SQLite Database]
     F --> I[Alert Management]
     I --> J[Email Notifications]
     I --> K[SMS Notifications]
@@ -159,14 +153,41 @@ flowchart TD
 
 ---
 
-screenshots/
-    dashboard.png
-    fire-human-detection.webp
-    human-detection.webp
+## 📸 Project Screenshots
+
+### 🔥 1. Monitoring Dashboard
+
+Displays live monitoring information, fire and human counts, recent alerts and incident statistics.
+
+![Monitoring Dashboard](screenshots/dashboard.webp)
+
+### 📋 2. Incident Logs
+
+Maintains recorded incidents with timestamps, event details, alert status and CSV export functionality.
+
+![Incident Logs](screenshots/logs.webp)
+
+### ⚙️ 3. System Settings
+
+Allows administrators to configure confidence thresholds, email notifications, SMS notifications and user access.
+
+![System Settings](screenshots/settings.webp)
+
+### 👤 4. Human Detection
+
+Identifies people in the camera feed and displays detection bounding boxes with confidence scores.
+
+![Human Detection](screenshots/human-detection.webp)
+
+### 🚨 5. Fire and Human Detection
+
+Detects fire and people together, displays bounding boxes and calculates the corresponding risk level.
+
+![Fire and Human Detection](screenshots/fire-human-detection.webp)
+
+---
 
 ## ⚙️ How It Works
-
-The application follows these steps:
 
 **Step 1: Camera Input**
 
@@ -178,7 +199,7 @@ The captured frames are resized and prepared for model inference.
 
 **Step 3: Object Detection**
 
-The trained YOLOv9 model identifies fire and the human detection component identifies people in the camera feed.
+The trained YOLOv9 model identifies fire, while the human detection component identifies people in the camera feed.
 
 **Step 4: Risk Assessment**
 
@@ -196,10 +217,6 @@ When the fire detection condition is satisfied, the application triggers configu
 
 Detection events and snapshots are maintained for monitoring and future reference.
 
-### Detection Conditions
-
-The application requires fire to appear in three consecutive frames before triggering an alert. This helps reduce alerts caused by temporary false detections.
-
 ## 🚦 Risk Assessment
 
 The system classifies incidents into three risk levels.
@@ -212,11 +229,13 @@ The system classifies incidents into three risk levels.
 
 **Note:** Human proximity is estimated from the camera image and does not represent an actual physical distance measurement.
 
+The system requires fire to appear in three consecutive frames before triggering an alert. This helps reduce alerts caused by temporary false detections.
+
 ---
 
 ## 🧠 Model Training
 
-The fire detection model was trained using the D-Fire dataset.
+The fire detection model was trained using the **D-Fire dataset**.
 
 ### Training Configuration
 
@@ -228,13 +247,11 @@ The fire detection model was trained using the D-Fire dataset.
 | Image Size | 640 × 640 |
 | Training Platform | Google Colab |
 | GPU | NVIDIA Tesla T4 |
-| Evaluation | Precision, Recall, F1, mAP |
+| Evaluation Metrics | Precision, Recall, F1, mAP |
 
-Dataset: [D-Fire Dataset](https://github.com/gaia-solutions-on-demand/DFireDataset)
+🔗 Dataset: https://github.com/gaia-solutions-on-demand/DFireDataset
 
 Training notebook: `train_fire_model.ipynb`
-
-The notebook can be opened in Google Colab to reproduce the training process using a compatible GPU runtime.
 
 ---
 
@@ -275,56 +292,44 @@ The model was tested on 57 non-fire images at a confidence threshold of 0.5.
 
 *The false alarm evaluation uses a limited set of negative images and does not guarantee zero false alarms in real-world environments.*
 
-### Inference Speed
+### ⚡ Inference Speed
 
 - Approximately 6.9 milliseconds per image on an NVIDIA Tesla T4 GPU.
 - This measurement excludes preprocessing and postprocessing.
 - CPU inference may take considerably longer.
 
-### Reproducing Evaluation
-
-Run the following command with a valid dataset configuration containing a test split:
-
-```bash
-python evaluate.py --data data.yaml --negatives no_fire_images
-```
-
 ---
 
 ## 💻 Installation and Setup
 
-### Prerequisites
-
-Make sure you have:
+### 📌 Prerequisites
 
 - Python 3.11
 - Git
 - Webcam
-- Internet connection for initial dependency installation
+- Internet connection for dependency installation
 
 ### Step 1: Clone the Repository
 
 ```bash
-git clone https://github.com/IswaryaGudi/AI-driven-Fire-Human-detection-model-using-YOLOV9.git
+git clone https://github.com/IswaryaGudi/Real-time-fire-and-human-detection-using-YOLOv9.git
 
-cd AI-driven-Fire-Human-detection-model-using-YOLOV9
+cd Real-time-fire-and-human-detection-using-YOLOv9
 ```
 
 ### Step 2: Create a Virtual Environment
 
-**Windows (PowerShell):**
+**Windows:**
 
 ```powershell
 py -3.11 -m venv venv
-
 .\venv\Scripts\activate
 ```
 
-**macOS / Linux:**
+**Linux / macOS:**
 
 ```bash
 python3.11 -m venv venv
-
 source venv/bin/activate
 ```
 
@@ -342,7 +347,7 @@ pip install -r requirements.txt
 copy .env.example .env
 ```
 
-**macOS / Linux:**
+**Linux / macOS:**
 
 ```bash
 cp .env.example .env
@@ -352,15 +357,17 @@ cp .env.example .env
 
 The trained model is not included directly in the repository.
 
-Download `fire.pt` from the GitHub Releases page:
+Download `fire.pt` from the GitHub Releases page and place it inside the `models` directory.
 
-[Download Fire Model](https://github.com/IswaryaGudi/AI-driven-Fire-Human-detection-model-using-YOLOV9/releases)
+🔗 Model download:
 
-Place the downloaded model inside the `models` directory:
+https://github.com/IswaryaGudi/Real-time-fire-and-human-detection-using-YOLOv9/releases
+
+Expected location:
 
 ```text
 models/
-    fire.pt
+└── fire.pt
 ```
 
 ### Step 6: Configure Admin Credentials
@@ -372,7 +379,7 @@ ADMIN_PASSWORD=your_secure_password
 SECRET_KEY=your_secret_key
 ```
 
-Use your own secure values. Do not commit the `.env` file or share passwords and API credentials.
+Use your own secure values. Never upload your `.env` file or expose passwords and API credentials.
 
 ### Step 7: Run the Application
 
@@ -380,87 +387,72 @@ Use your own secure values. Do not commit the `.env` file or share passwords and
 python app.py
 ```
 
-Open the following URL in your browser:
+Open your browser:
 
 http://127.0.0.1:5000
 
-Sign in using the admin username:
+Sign in using the admin credentials configured for your application.
 
-```text
-Username: admin
-Password: Your configured ADMIN_PASSWORD
-```
-
-### Step 8: Test Fire Detection
+### Step 8: Test the Application
 
 1. Connect your webcam.
 2. Open the application dashboard.
 3. Allow camera access if requested.
-4. Show a fire demonstration video on another screen.
+4. Use a recorded fire demonstration video for testing.
 5. Observe the detection bounding boxes and alerts.
 
-**Safety:** Use recorded videos or safe digital demonstrations only. Never use a real fire for testing.
+**Safety:** Never use a real fire for testing.
 
 ---
 
 ## 📩 Email and SMS Configuration
 
-### Email Notifications
-
-To enable email notifications:
+### 📧 Email Notifications
 
 1. Generate a Google App Password for your Gmail account.
 2. Open the `.env` file.
-3. Add the following configuration:
-
-```env
-EMAIL_SENDER=your_email@gmail.com
-EMAIL_PASSWORD=your_gmail_app_password
-```
-
+3. Configure the email credentials using the variable names in `.env.example`.
 4. Restart the application.
 5. Open the Settings page.
 6. Enter the receiving email address.
 7. Enable email alerts.
 8. Send a test notification.
 
-### SMS Notifications (Optional)
+### 📱 SMS Notifications
 
-The application also supports SMS notifications through Twilio.
+The application supports SMS notifications through Twilio.
 
 Configure your Twilio credentials using the environment variable names defined in `.env.example`.
 
-Restart the application after configuration and enable SMS notifications in Settings.
+Restart the application and enable SMS notifications in Settings.
 
 ---
 
 ## 📁 Project Structure
 
 ```text
-AI-driven-Fire-Human-detection-model-using-YOLOV9/
+Real-time-fire-and-human-detection-using-YOLOv9/
 │
 ├── app.py
 │
 ├── core/
-│   ├── Detection modules
-│   ├── Alert management
-│   └── Database operations
+│   ├── alerts.py
+│   ├── db.py
+│   └── detector.py
 │
 ├── models/
 │   └── fire.pt
 │
 ├── templates/
-│   └── HTML templates
 │
 ├── static/
-│   ├── CSS
-│   ├── JavaScript
-│   └── Images
 │
 ├── screenshots/
-│   ├── dashboard.png
-│   ├── detection_1.jpg
-│   └── detection_2.jpg
+│   ├── dashboard.webp
+│   ├── logs.webp
+│   ├── settings.webp
+│   ├── human-detection.webp
+│   └── fire-human-detection.webp
 │
 ├── train.py
 ├── train_fire_model.ipynb
@@ -478,16 +470,14 @@ AI-driven-Fire-Human-detection-model-using-YOLOV9/
 - The false alarm evaluation covers only a limited number of negative images.
 - The live application generates alerts for fire detection, not smoke-only detection.
 - Human proximity is estimated from image information rather than actual physical distance.
-- Inference on CPU may be significantly slower than GPU inference.
-- Performance may vary depending on camera quality, lighting, background and environmental conditions.
+- CPU inference may be significantly slower than GPU inference.
+- Performance may vary depending on camera quality, lighting and environmental conditions.
 
 **Important:** This project is developed for educational and research purposes. It is not a replacement for certified fire detection systems, emergency services or professional safety equipment.
 
 ---
 
 ## 🔮 Future Enhancements
-
-The following features can improve the system:
 
 - ☁️ Cloud deployment for remote monitoring.
 - 📱 Android application integration.
@@ -506,29 +496,29 @@ The following features can improve the system:
 
 **Iswarya Gudi**
 
-B.Tech – Computer Science and Engineering (Artificial Intelligence & Machine Learning)
+🎓 B.Tech – Computer Science and Engineering (Artificial Intelligence & Machine Learning)
 
-Sri Venkateswara College of Engineering, Tirupati
+🏫 Sri Venkateswara College of Engineering, Tirupati
 
-- GitHub: [IswaryaGudi](https://github.com/IswaryaGudi)
-- LinkedIn: [Gudi Iswarya](https://www.linkedin.com/in/gudi-iswarya-376b9a280)
+- GitHub: https://github.com/IswaryaGudi
+- LinkedIn: https://www.linkedin.com/in/gudi-iswarya-376b9a280
 
 ---
 
-## ⭐ Acknowledgements
+## 🙏 Acknowledgements
 
-- [D-Fire Dataset](https://github.com/gaia-solutions-on-demand/DFireDataset)
-- [YOLOv9](https://github.com/WongKinYiu/yolov9)
-- [OpenCV](https://opencv.org/)
-- [Flask](https://flask.palletsprojects.com/)
-- [Google Colab](https://colab.research.google.com/)
+- YOLOv9 – https://github.com/WongKinYiu/yolov9
+- D-Fire Dataset – https://github.com/gaia-solutions-on-demand/DFireDataset
+- OpenCV – https://opencv.org/
+- Flask – https://flask.palletsprojects.com/
+- Google Colab – https://colab.research.google.com/
 
 ---
 
 <div align="center">
 
-### 🔥 Building Safer Environments Through Artificial Intelligence
+## 🔥 Building Safer Environments Through Artificial Intelligence
 
-**If you find this project useful, please consider giving it a ⭐ on GitHub!**
+⭐ If you find this project useful, please consider giving it a star!
 
 </div>
